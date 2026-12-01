@@ -1,5 +1,5 @@
 window.CYBERPANORAMA_DATA = {
-  "generated_at": "2026-11-09T13:26:57+00:00",
+  "generated_at": "2026-12-01T10:48:10+00:00",
   "level1_catalog": {
     "Gouverner": {
       "code": "GV",
@@ -29931,9 +29931,39 @@ window.CYBERPANORAMA_DATA = {
       "indexation": [],
       "is_hexatrust": false,
       "hq_outside_france": false
+    },
+    {
+      "id": "rangewx",
+      "solution_name": "RangeWX",
+      "company_name": "RangeWX",
+      "logo_path": "assets/logos/rangewx.png",
+      "logo_file": "rangewx.png",
+      "logo_source": "submission",
+      "size": "small",
+      "nist": {
+        "level1": "Protéger",
+        "level2": [
+          "PR.AT"
+        ],
+        "level3": [
+          "PR.AT-02",
+          "PR.AT-01"
+        ]
+      },
+      "description": "RangeWX est une plateforme de labs pratiques et de cyber range pour écoles, entreprises et organismes de formation : de vraies machines (Windows, Linux, Firewall, SOC...) dans le navigateur, du suivi formateur et l'organisation de CTF.",
+      "detailed_description": "La cybersécurité et l'informatique ne s'apprennent pas en regardant des slides. Elles s'apprennent les mains sur le clavier, face à de vraies machines, avec le droit de tout casser.\n\nRangeWX est la plateforme française de labs pratiques et de cyber range qui donne ce terrain de jeu à vos apprenants. Ils se connectent en RDP, en SSH ou en console à de vrais serveurs et équipements, directement dans le navigateur, sans rien installer. Ils administrent, ils configurent, ils attaquent, ils défendent, ils enquêtent.\n\nPour qui : écoles et universités, centres et organismes de formation, entreprises qui font monter en compétences leurs équipes IT et sécurité, formateurs et équipes pédagogiques.\n\nCe que vous en faites : des labs guidés pour chaque cours, un cyber range pour l'entraînement Red Team et Blue Team, des CTF (Capture The Flag) clés en main pour votre école ou votre entreprise, avec tableau des scores, un suivi de progression côté formateur, des évaluations pratiques et des certificats vérifiables.\n\nRangeWX ne s'arrête pas à la cyber. Administration système Linux et Windows, réseau, DevOps/DevSecOps, forensic, réponse à incident, SOC, sécurité offensive et défensive : tout le socle qu'un vrai professionnel doit maîtriser. Et quand vient le moment de tester vos équipes, nous pouvons créer des labs sur demande ou installer la plateforme on-premise sur votre infrastructure.",
+      "website": "https://rangewx.com",
+      "email_contact": "contact@rangewx.com",
+      "contact_url": "",
+      "country": "France",
+      "is_french": true,
+      "nis2_objective": "Maîtrise de l'écosystème",
+      "indexation": [],
+      "is_hexatrust": false,
+      "hq_outside_france": false
     }
   ],
   "quality_summary": {
-    "total": 286
+    "total": 287
   }
 };
