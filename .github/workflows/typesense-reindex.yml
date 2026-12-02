@@ -2,14 +2,22 @@ name: Reindex Typesense
 
 # Reconstruit l'index de recherche Typesense (schema + 276 documents) sur le serveur, via SSH.
 #
+# Le port SSH du serveur n'est PAS expose a Internet : le runner rejoint d'abord le reseau prive Tailscale
+# (noeud ephemere, retire a la fin du job), puis se connecte en SSH a travers lui.
+#
 # ACTIVATION (rien ne s'execute tant que ce n'est pas fait, donc aucun risque pour les autres sites) :
 #   1. Variable de depot  TYPESENSE_AUTODEPLOY = true   (Settings > Secrets and variables > Actions > Variables)
-#   2. Secrets de depot (Settings > Secrets and variables > Actions > Secrets) :
-#        TS_SSH_HOST   IP/host PUBLIC du serveur qui heberge le conteneur Typesense
+#   2. Secrets de l'environnement github-pages (Settings > Environments > github-pages > Environment secrets) :
+#        TAILSCALE_OAUTH_CLIENT_ID  identifiant du client OAuth Tailscale (droit "Auth Keys : Write", limite au tag CI)
+#        TAILSCALE_OAUTH_SECRET     secret de ce client OAuth
+#        TS_SSH_HOST   adresse du serveur DANS le tailnet (jamais dans le depot : elle n'existe que dans ce secret)
 #        TS_SSH_USER   utilisateur SSH (dedie de preference)
 #        TS_SSH_KEY    cle privee SSH correspondante
 #        TS_ADMIN_KEY  cle API admin Typesense
-#   3. Variables optionnelles : TS_SSH_PORT (defaut 22), TS_PORT (defaut 40000), TS_CONTAINER (defaut typesense)
+#   3. Variables optionnelles : TS_SSH_PORT (defaut 22), TS_PORT (defaut 40000), TS_CONTAINER (defaut typesense),
+#      TAILSCALE_TAGS (defaut tag:ci-typesense ; doit etre un tag que le client OAuth a le droit de poser)
+#
+# NB : dans ce fichier, le prefixe TS_ designe Typesense ; tout ce qui concerne Tailscale s'appelle TAILSCALE_.
 #
 # Le job ne tourne QUE si TYPESENSE_AUTODEPLOY == 'true'. Le script serveur ne touche que le conteneur
 # Typesense (cf. scripts/typesense/deploy_server.sh) : nginx-proxy et les autres sites ne sont jamais modifies.
@@ -37,7 +45,7 @@ jobs:
     # Tant que la variable n'est pas a 'true', le job est ignore (aucune action sur le serveur).
     if: vars.TYPESENSE_AUTODEPLOY == 'true'
     runs-on: ubuntu-latest
-    # Les secrets (TS_SSH_HOST/USER/KEY, TS_ADMIN_KEY) sont definis dans l'environnement github-pages.
+    # Les secrets (TAILSCALE_OAUTH_*, TS_SSH_HOST/USER/KEY, TS_ADMIN_KEY) sont definis dans l'environnement github-pages.
     environment: github-pages
     steps:
       - name: Checkout
@@ -56,8 +64,20 @@ jobs:
           python3 scripts/typesense/build_import.py _ts/solutions.jsonl
           ls -l _ts/solutions.jsonl
 
+      # Le serveur n'accepte le SSH que depuis le tailnet. "ping" attend (3 min max) qu'il reponde et fait
+      # echouer le job ici, avec un message clair, si le tag ou la regle d'acces Tailscale ne convient pas.
+      - name: Rejoindre le tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TAILSCALE_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TAILSCALE_OAUTH_SECRET }}
+          tags: ${{ vars.TAILSCALE_TAGS || 'tag:ci-typesense' }}
+          ping: ${{ secrets.TS_SSH_HOST }}
+
+      # v1.x : action "composite", executee sur le runner. La v0.1.7 tournait dans un conteneur Docker,
+      # a l'ecart du reseau Tailscale du runner.
       - name: Copier les fichiers sur le serveur
-        uses: appleboy/scp-action@917f8b81dfc1ccd331fef9e2d61bdc6c8be94634 # v0.1.7
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.TS_SSH_HOST }}
           username: ${{ secrets.TS_SSH_USER }}
