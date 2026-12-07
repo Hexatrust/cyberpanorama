@@ -144,7 +144,11 @@ sync_deletions() {
 
 import_docs() {
   echo "Import (upsert) des documents."
-  local resp="/tmp/ts_import_resp.txt"
+  # Fichier temporaire unique, propre au compte qui lance le job : un nom fixe dans /tmp casse des qu'un
+  # ancien fichier appartient a un autre utilisateur (ex. root apres un passage a un compte dedie).
+  TS_IMPORT_RESP=$(mktemp "${TMPDIR:-/tmp}/ts_import_resp.XXXXXX")
+  trap 'rm -f "${TS_IMPORT_RESP:-}"' EXIT
+  local resp="${TS_IMPORT_RESP}"
   curl -fsS -X POST "${TS_URL}/collections/solutions/documents/import?action=upsert" \
     -H "X-TYPESENSE-API-KEY: ${TS_KEY}" -H 'Content-Type: text/plain' \
     --data-binary @"${IMPORT_FILE}" > "${resp}"
