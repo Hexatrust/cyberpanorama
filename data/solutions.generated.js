@@ -1,5 +1,5 @@
 window.CYBERPANORAMA_DATA = {
-  "generated_at": "2026-12-01T10:48:10+00:00",
+  "generated_at": "2026-12-18T12:58:12+00:00",
   "level1_catalog": {
     "Gouverner": {
       "code": "GV",
@@ -29961,9 +29961,44 @@ window.CYBERPANORAMA_DATA = {
       "indexation": [],
       "is_hexatrust": false,
       "hq_outside_france": false
+    },
+    {
+      "id": "hodor-ai",
+      "solution_name": "Hodor AI",
+      "company_name": "Hodor AI",
+      "logo_path": "assets/logos/hodor-ai.png",
+      "logo_file": "hodor-ai.png",
+      "logo_source": "submission",
+      "size": "small",
+      "nist": {
+        "level1": "Protéger",
+        "level2": [
+          "PR.AA",
+          "PR.DS",
+          "PR.PS"
+        ],
+        "level3": [
+          "PR.AA-01",
+          "PR.AA-03",
+          "PR.AA-05",
+          "PR.PS-04",
+          "PR.DS-02"
+        ]
+      },
+      "description": "Hodor est une passerelle MCP de sécurité qui gouverne l'accès des agents IA aux applications de l'entreprise. Chaque agent reçoit une identité propre et uniquement les outils dont il a besoin ; chaque appel est filtré par des politiques et journalisé.",
+      "detailed_description": "Hodor est un éditeur de logiciel de sécurité pour l'IA agentique. Sa passerelle MCP (Model Context Protocol) s'installe entre les agents IA (Claude, ChatGPT, Cursor, Copilot, agents maison) et les applications de l'entreprise (GitHub, Slack, Gmail, Salesforce, Zendesk, BigQuery, Stripe, Linear…), avec plus de 200 intégrations MCP.\n\nGestion des identités non humaines : chaque agent dispose de sa propre identité et de jetons à durée de vie courte. L'agent ne détient jamais les secrets ni les clés d'API des applications (zero trust, « least agency »). Gestion des permissions : on attribue à chaque agent uniquement les outils nécessaires à sa mission, ce qui réduit la surface d'attaque et le risque de sur-permission propre à OAuth et aux scopes applicatifs.\n\nPolitiques au niveau du contenu des appels (payload) et entre applications : blocage d'actions dangereuses (suppression, envoi massif…), redaction des données personnelles (PII) avant qu'elles n'atteignent le modèle, conformité RGPD. Journal d'audit rejouable de chaque appel d'outil, consultable par MCP, pour la traçabilité et l'investigation. Ajustement des schémas et descriptions d'outils par agent, conversion d'API OpenAPI en outils MCP gouvernés. Déploiement en SaaS ou auto-hébergé dans le VPC du client.\n\nCibles : RSSI, DSI et équipes plateforme qui déploient des agents IA en production et doivent en garder le contrôle (NIS2, DORA, AI Act).\n\nMots-clés : sécurité des agents IA, gouvernance de l'IA, AI agent governance, MCP gateway, passerelle MCP, MCP security, IA générative, LLM, agentic AI, IAM pour agents, identité non humaine, NHI, machine identity, contrôle d'accès, moindre privilège, autorisation, gestion des secrets, coffre de credentials, proxy API, AI gateway, guardrails, garde-fous IA, prompt injection, exfiltration de données, shadow AI, DLP, PII, anonymisation, audit trail, traçabilité, journalisation, observabilité, conformité, Zero Trust, auto-hébergement, on-premise, VPC.",
+      "website": "https://www.hodor.ai",
+      "email_contact": "timothe@hodor.ai",
+      "contact_url": "",
+      "country": "France",
+      "is_french": true,
+      "nis2_objective": "Gestion des identités et des accès aux SI",
+      "indexation": [],
+      "is_hexatrust": false,
+      "hq_outside_france": false
     }
   ],
   "quality_summary": {
-    "total": 287
+    "total": 288
   }
 };
